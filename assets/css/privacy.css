@@ -1,0 +1,43 @@
+/* MateCheck • Landing page and device settings */
+.privacy-link {
+  color: var(--ivory-dim);
+  background: transparent;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .35em 0;
+  font-weight: 500;
+}
+.privacy-link:hover, .privacy-link:focus-visible { color: var(--gilt-soft); }
+#privacyOpen svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#saveChoice { font-size: .89rem; margin: -9px 0; flex-wrap: wrap; justify-content: center; }
+#saveAction, #privacyFooter { color: var(--gilt-soft); text-decoration: underline; text-underline-offset: .24em; }
+#privacyDialog .modal-body { position: relative; }
+#privacyDialog h2 { padding-right: 28px; font-size: clamp(1.38rem, 5vw, 1.85rem); }
+#privacyDialog h3 { font-size: 1.08rem; margin-bottom: 5px; color: var(--ivory); }
+#privacyDialog p { color: var(--ivory-dim); line-height: 1.45; }
+#privacyDialog details { font-size: .94rem; margin-top: 14px; }
+#privacyDialog summary { color: var(--gilt-soft); cursor: pointer; }
+#privacyDialog details p { margin-top: 8px; }
+#privacyClose { position: absolute; top: 12px; right: 12px; font-size: 1.7rem; line-height: 1; width: 42px; height: 42px; justify-content: center; }
+.privacy-mode { margin: 17px 0; padding: 3px 12px; border-left: 3px solid var(--rally); }
+.privacy-actions { margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; }
+#privacyErase { margin-top: 13px; font-size: .92rem; color: #ffb6c6; }
+#privacyDelete { background: #ad1647; color: white; box-shadow: none; }
+@media (max-width: 820px) {
+  .topbar { gap: 14px; }
+  .topnav { display: none; }
+  #privacyOpen { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .topbar { gap: 8px; padding: 10px 12px; }
+  .topbar .brand { font-size: 1.14rem; gap: 5px; }
+  #privacyOpen { font-size: .9rem; min-height: 40px; }
+  #privacyOpen svg { display: none; }
+  #landingSound { padding: 7px 9px; white-space: nowrap; }
+  .privacy-actions .btn { flex: 1 1 100%; }
+}
+@media (max-width: 370px) {
+  .topbar .brand img, #landingSound .sound-bars { display: none; }
+}

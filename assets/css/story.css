@@ -1,0 +1,105 @@
+/* MateCheck • The Last Square */
+@font-face {
+  font-family: 'Story';
+  src: url('../story/CormorantGaramond_700Bold.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 700;
+}
+#theatre {
+  --warm: #ffdc99;
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto auto auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: radial-gradient(ellipse at 50% 90%, #300f24, #100713 79%);
+  color: #fff2d9; overflow: clip; isolation: isolate; outline: none;
+}
+#theatre button {
+  font: 600 clamp(.87rem,1.08vw,1.08rem) var(--font-ui);
+  border: none; background: transparent; min-height: 44px; min-width: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 12px; gap: 9px; border-radius: 5px;
+}
+#theatre button:is(:focus-visible,:hover) {background:#ffd99016;color:var(--warm)}
+#theatre button:disabled {opacity:.36;cursor:default}
+#theatre button:focus-visible {outline:2px solid var(--warm);outline-offset:-2px}
+#theatre svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#theatre #pauseMark {stroke-width:3}
+#storySound[aria-pressed=true] .no-waves, #storySound[aria-pressed=false] .waves {display:none}
+.story-tools,.story-bottom {
+  padding: 3px 3vw; display: flex; align-items: center; gap: 6px;
+  color:var(--warm); background:#100814a6;
+}
+.story-tools {border-bottom:1px solid #ffbd6d45; position:relative;}
+.story-tools-right {margin-left:auto;display:flex}
+#storyAct {letter-spacing:.14em;text-transform:uppercase}
+#storyTitle {font:700 clamp(19px,1.7vw,32px) Story,Georgia,serif; position:absolute;left:50%;transform:translateX(-50%);color:#fff2de;white-space:nowrap}
+#skipStoryBtn span,#storyNextBtn::after {font:26px/1 Georgia}
+#storyStage {position:relative;overflow:hidden;display:grid;place-items:center;cursor:pointer;background:#09030d;min-height:0}
+#paperStage {width:100%;height:100%;max-width:none;position:absolute;object-fit:contain;display:block}
+#storyLoading {position:absolute;color:var(--warm);font:700 28px Story,serif;letter-spacing:.05em}
+.story-lines {min-height:clamp(100px,14vh,165px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 3vw}
+#storySpeaker {font-size:clamp(.78rem,1vw,1rem);font-weight:600;letter-spacing:.28em;color:var(--warm);text-transform:uppercase;display:flex;align-items:center;gap:20px}
+#storySpeaker:empty {display:none}
+#storySpeaker::before,#storySpeaker::after {content:'';height:1px;background:#dfb16d98;width:8vw}
+#storyLine {font:700 clamp(23px,2.35vw,46px)/1.12 Story,Georgia,serif; text-wrap:balance}
+#theatre[data-voice=shadow] #storySpeaker {color:#ff715c}
+#storyProgress {margin:0 4vw;display:flex;gap:6px;height:3px}
+#storyProgress span {background:#fff0cc29;position:relative}
+#storyProgress i {display:block;height:100%;background:var(--warm);transform-origin:left;transform:scaleX(0)}
+.story-bottom {background:none}
+#storyBack {margin-left:auto}
+#storyMode::before {content:'';display:block;width:7px;height:7px;border-radius:50%;background:#fbc264;box-shadow:0 0 7px #ffcb66}
+#storyMode[aria-pressed=true]::before {background:#84dfc4}
+#storyNextBtn::after {content:'›'}
+#storyMenu {
+  width:min(480px,93vw); background:linear-gradient(160deg,#381728,#170c1a);
+  border:1px solid #e7b883;color:#fff3d9;padding:22px;max-height:90dvh;
+  border-radius:10px;box-shadow:0 14px 80px #000b;
+}
+#storyMenu::backdrop {background:#0e0312cf;backdrop-filter:blur(7px)}
+#storyMenu h2 {font:700 34px Story,Georgia,serif;margin-bottom:12px}
+#theatre #closeChapters {float:right;font-size:26px}
+#theatre #storyIndex button {width:100%;margin:3px 0;justify-content:flex-start;gap:14px;padding:6px;text-align:left}
+#storyIndex button[aria-current=true] {color:var(--warm);box-shadow:inset 0 0 0 1px #fbc26490}
+#storyIndex img {width:26%;aspect-ratio:2;object-fit:cover;border-radius:3px}
+#storyIndex small {display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#dbb790}
+#storyMenu p {font-size:.88rem;color:#e0cabc;margin-top:10px}
+@media (max-aspect-ratio: 8/5) and (min-height:561px) {
+  #storyStage {align-self:center;height:100%;}
+  #paperStage {object-fit:cover;max-height:58vw}
+  #storyStage {max-height:58vw}
+  #theatre {grid-template-rows:auto 1fr auto auto auto}
+  .story-lines {min-height:16vh}
+}
+@media (max-width:760px) {
+  .story-tools,.story-bottom {gap:0;padding:3px 2vw}
+  #theatre button {padding:6px 8px;gap:6px;font-size:14px}
+  #storyTitle {position:static;transform:none;white-space:normal;font-size:clamp(22px,6vw,30px)}
+  .story-tools {flex-wrap:wrap}
+  #storyTitle {order:3;width:100%;text-align:center;padding:5px 0 12px}
+  #storyLine {font-size:clamp(21px,5.8vw,30px)}
+  #storySpeaker {font-size:12px}
+  .story-lines {min-height:145px}
+  #storyBack span {display:none}
+  #theatre #storyBack {font:26px Georgia}
+  #storyAct {letter-spacing:.07em}
+}
+@media (orientation:portrait) {
+  #storyStage {max-height:80vw;align-self:center;height:100%; background:transparent}
+  #paperStage {object-fit:cover;max-height:none}
+  #theatre[data-wide=true] #paperStage {object-fit:contain}
+  .story-bottom {padding-bottom:12px}
+  #storyStage::before,#storyStage::after {position:absolute;content:'';width:100%;height:1px;background:#ebb167;top:0;z-index:1}
+  #storyStage::after {top:auto;bottom:0}
+}
+@media(max-height:560px) {
+  .story-tools,.story-bottom {padding:0 2vw;flex-wrap:nowrap}
+  #storyTitle {position:absolute;left:50%;transform:translateX(-50%);width:auto;padding:0;font-size:19px}
+  .story-lines {min-height:62px;padding:3px 2vw;gap:2px}
+  #storyLine {font-size:clamp(17px,4.8vh,24px)}
+  #storySpeaker {font-size:10px}
+  #theatre button {min-height:36px;padding-block:3px}
+  #paperStage {object-fit:contain}
+}
+@media(max-height:560px) and (max-width:635px) {#storyTitle {display:none}}
+@media(max-width:360px) {#theatre button {font-size:12px;padding-inline:5px}}
