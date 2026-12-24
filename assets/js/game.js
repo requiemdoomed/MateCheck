@@ -1,6 +1,8 @@
 /*
- * MateCheck - the match
- * Copyright (c) 2026 Swayam Shakya. MIT License.
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Runs a game against the computer: turns, the computer's worker, panels, the move
  * log, undo, hints, saving, and the end-of-game ceremony. The tutorial borrows
