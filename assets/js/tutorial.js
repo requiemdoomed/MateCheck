@@ -1,6 +1,8 @@
 /*
- * MateCheck - the tutorial
- * Copyright (c) 2026 Swayam Shakya. MIT License.
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Twelve short lessons played on the real board. Each lesson is a position,
  * a few lines of text and (usually) a task. "Show me" finds a move that solves
