@@ -1,4 +1,8 @@
-/* MateCheck • The Last Square. Copyright (c) 2026 Swayam Shakya, MIT.
+/*
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
    The clock never waits on speech, media decoding or autoplay permission. */
 (function (root) {
   'use strict';
