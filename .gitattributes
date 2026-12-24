@@ -1,0 +1,32 @@
+# Automatic text normalization
+* text=auto
+
+# Source code
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+
+# Audio and video
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+
+# Fonts
+*.ttf binary
+*.woff binary
+*.woff2 binary
