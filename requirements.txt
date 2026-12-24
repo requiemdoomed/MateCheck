@@ -1,0 +1,4 @@
+# for MateCheck.ipynb (the game itself needs nothing but a browser)
+numpy>=1.24
+matplotlib>=3.7
+jupyter

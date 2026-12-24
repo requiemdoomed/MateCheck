@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob: data:; worker-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MateCheck: chess, played backwards</title>
+  <meta name="description" content="MateCheck is a reverse chess game. Both sides start with only a king and a queen, rally their fallen army and race to rebuild the classic starting position. Play against the computer in your browser.">
+  <meta name="author" content="Swayam Shakya">
+  <meta name="theme-color" content="#2b0a3d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="MateCheck: chess, played backwards">
+  <meta property="og:description" content="Start with a king and a queen. Rally the fallen. Win when your whole army stands home.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=1.4">
+  <link rel="stylesheet" href="assets/css/matecheck.css?v=2.0">
+  <link rel="stylesheet" href="assets/css/story.css?v=2.0">
+  <link rel="stylesheet" href="assets/css/privacy.css?v=1">
+</head>
+<body class="screen-landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================= LANDING ======================= -->
+  <div id="landing" class="landing">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="MateCheck home">
+        <img src="assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>MateCheck</span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#how">How it plays</a>
+        <a href="#laws">The laws</a>
+        <a href="#credits">Credits</a>
+      </nav>
+      <button type="button" id="privacyOpen" class="privacy-link" aria-haspopup="dialog" aria-controls="privacyDialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.7 5.2V11c0 4.9 3.2 8.1 8.3 11 5.1-2.9 8.3-6.1 8.3-11V5.2L12 2Z"/><path d="m8.3 11.7 2.6 2.7 5-5.1"/></svg>
+        Privacy
+      </button>
+      <button class="sound-pill" id="landingSound" type="button" aria-pressed="true" title="Sound on or off">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound on</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <div class="proscenium">
+          <div class="valance" aria-hidden="true"></div>
+          <div class="drape drape-left" aria-hidden="true"></div>
+          <div class="drape drape-right" aria-hidden="true"></div>
+
+          <div class="hero-inner">
+            <div class="marquee">
+              <h1 id="heroTitle" class="title-swap" aria-label="MateCheck">
+                <span class="half half-mate" aria-hidden="true">Mate</span><span class="half half-check" aria-hidden="true">Check</span>
+              </h1>
+            </div>
+            <div class="hero-row">
+              <div class="hero-copy">
+                <p class="tagline">Chess, played backwards. You begin with a king and a queen. You win when your whole army stands home again.</p>
+                <p class="hero-note">Play against the computer at two levels with a real chess clock, learn in a twelve-lesson tutorial, and watch the story of the king who never won.</p>
+                <div class="cta">
+                  <button class="btn btn-primary" id="playBtn" type="button">Play the game</button>
+                  <button class="btn btn-ghost" id="quickPlay" type="button" title="Skip the story">Quick start</button>
+                </div>
+                <button id="saveChoice" class="privacy-link" type="button" aria-haspopup="dialog" aria-controls="privacyDialog">
+                  <span id="saveState">Temporary play</span><span aria-hidden="true">·</span><span id="saveAction">Save on this device</span>
+                </button>
+                <button class="resume-link" id="resumeBtn" type="button" hidden>Continue your saved game</button>
+                <button class="sound-hint" id="soundHint" type="button" hidden>
+                  <span class="sound-hint-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="hint-short">Tap anywhere for music</span>
+                </button>
+              </div>
+
+              <div class="hero-demo">
+                <div class="demo-board" id="demoBoard" role="img" aria-label="A small board playing a demo game: fallen pieces rise and walk back to their starting squares."></div>
+                <p class="demo-caption" id="demoCaption">A live demo game. Watch the armies rebuild.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footlights" aria-hidden="true"></div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="howTitle">
+        <h2 id="howTitle">How the realm runs backwards</h2>
+        <p class="lede">Real chess starts with full armies and ends with a lonely king. MateCheck turns that around. Every game starts where a lost game would end, and you play it back to the opening position.</p>
+        <ol class="steps">
+          <li>
+            <div class="step-art" aria-hidden="true" data-art="crown"></div>
+            <h3>Begin with a crown</h3>
+            <p>Each side starts with only its king and queen. The other fourteen pieces wait in the reserve.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true" data-art="rally"></div>
+            <h3>Rally the fallen</h3>
+            <p>When one of your pieces leaves a square on your muster ground, a fallen comrade can rise on the square it left.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true" data-art="seal"></div>
+            <h3>Walk them home</h3>
+            <p>Comrades move like chess pieces, and pawns walk backwards. A piece that reaches its own starting square is sealed there for good.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true" data-art="win"></div>
+            <h3>Call MateCheck</h3>
+            <p>The first army to stand complete in the classic starting position wins the game.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="laws" id="laws" aria-labelledby="lawsTitle">
+        <h2 id="lawsTitle">The laws of the reversed realm</h2>
+        <div class="law-columns">
+          <div class="law-card stays">
+            <h3>What stays from chess</h3>
+            <ul>
+              <li>Knights, bishops, rooks, queens and kings move exactly as you know them.</li>
+              <li>Check is still check. You may never leave your own king attacked.</li>
+              <li>A bishop never changes colour, so the reserve keeps a light one and a dark one.</li>
+              <li>Pieces block each other as usual. Only knights jump.</li>
+            </ul>
+          </div>
+          <div class="law-card flips">
+            <h3>What flips</h3>
+            <ul>
+              <li><strong>Pawns walk backwards</strong>, one step straight or diagonal toward their own second rank. From the fourth rank a pawn may step two at once.</li>
+              <li><strong>Only royals strike.</strong> A king or queen can banish an enemy comrade back to its reserve. Nobody dies, and comrades never strike or give check.</li>
+              <li><strong>Comrades shield each other.</strong> In its own half, a comrade with a friend next to it can't be banished.</li>
+              <li><strong>Checkmate is outlawed.</strong> A move that would leave a king with no escape is simply not allowed.</li>
+              <li><strong>Courts are closed.</strong> No piece may enter the enemy's two home ranks.</li>
+              <li><strong>Recall</strong> sends one of your own unsealed comrades back to the reserve, for when a piece gets stuck.</li>
+              <li><strong>Dawn</strong> breaks after 100 moves each. Whoever has more pieces home wins.</li>
+              <li><strong>Or play the Grand Revival.</strong> Raise every comrade and walk them home against the clock. When time runs out, nobody loses on time: the bigger revival wins.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="zones" aria-label="The four bands of the board">
+          <div class="zone z-bcourt"><span>Black's court</span><small>Ranks 8 and 7. Black seals here. White may not enter.</small></div>
+          <div class="zone z-bmuster"><span>Black's muster ground</span><small>Ranks 6 and 5. Black's fallen rise here.</small></div>
+          <div class="zone z-wmuster"><span>White's muster ground</span><small>Ranks 4 and 3. White's fallen rise here.</small></div>
+          <div class="zone z-wcourt"><span>White's court</span><small>Ranks 2 and 1. White seals here. Black may not enter.</small></div>
+        </div>
+        <div class="endings" aria-label="Two ways a match can end">
+          <article class="ending-card">
+            <p class="ending-kicker">Classic ending</p>
+            <h3>MateCheck at Dawn</h3>
+            <p>Stand all sixteen pieces on their starting squares to win on the spot. If nobody manages it, dawn breaks after 100 moves each and more pieces home wins. With a clock, running out of time loses.</p>
+          </article>
+          <article class="ending-card revival-card">
+            <p class="ending-kicker">The original idea</p>
+            <h3>The Grand Revival</h3>
+            <p>Every fallen piece must be revived and brought back to its square. MateCheck still wins at once, but when a clock runs out (or dawn breaks) the revival is counted: <b>1 point</b> for every comrade risen onto the board, <b>1 more</b> for every piece standing home, up to 30. The bigger revival wins.</p>
+          </article>
+        </div>
+        <p class="tip">One piece of advice before you play: fill your back rank first. Sealed pawns never move again, so a pawn wall closed too early locks your rooks, bishops and royals out for good.</p>
+      </section>
+
+      <section class="credits" id="credits" aria-labelledby="creditsTitle">
+        <h2 id="creditsTitle">Credits</h2>
+        <div class="credit-card">
+          <p class="credit-role">Written, designed and directed by</p>
+          <p class="credit-name">Swayam Shakya</p>
+          <p class="credit-links">
+            <a href="https://github.com/requiemdoomed" rel="noopener noreferrer" target="_blank">github.com/requiemdoomed</a>
+          </p>
+        </div>
+        <div class="license">
+          <h3>License</h3>
+          <p>MateCheck is free and open source under the MIT License. Use it, change it, share it; just keep the copyright notice.</p>
+          <details>
+            <summary>Read the full MIT License</summary>
+            <pre>MIT License
+
+Copyright (c) 2026 Swayam Shakya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+          <p class="fonts-note">Typefaces: Limelight by Sorkin Type and Chakra Petch by Cadson Demak, both under the SIL Open Font License. The Last Square uses Cormorant Garamond under the SIL Open Font License, with AI-assisted illustrations, score and rain ambience.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>MateCheck v1.0 by Swayam Shakya. MIT License. Made for people who like their chess a little upside down.</p>
+      <button type="button" id="privacyFooter" class="privacy-link" aria-haspopup="dialog" aria-controls="privacyDialog">Cookies &amp; privacy</button>
+      <a href="#top">Back to the stage</a>
+    </footer>
+  </div>
+
+  <dialog id="privacyDialog" class="modal" aria-labelledby="privacyTitle">
+    <div class="modal-body">
+      <button type="button" class="privacy-link" id="privacyClose" aria-label="Close privacy settings" data-close>×</button>
+      <h2 id="privacyTitle">Cookies &amp; privacy</h2>
+      <div id="privacyChoices">
+        <p>MateCheck sets no cookies and uses no ads or analytics. You can play without saving your progress on this device.</p>
+        <div class="privacy-mode">
+          <h3 id="privacyMode">Temporary play</h3>
+          <p id="privacyMessage" role="status"></p>
+        </div>
+        <p>With saving on, this browser keeps your unfinished match, tutorial progress and settings in local storage. Anyone using this browser profile can access them.</p>
+        <details>
+          <summary>Hosting and optional voice</summary>
+          <p>On GitHub Pages, GitHub logs visitor IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages privacy information</a></p>
+          <p>Voice is optional. Your browser may send story dialogue to its speech provider. MateCheck does not use your microphone.</p>
+        </details>
+        <div class="privacy-actions">
+          <button type="button" class="btn btn-primary btn-small" id="privacyToggle">Enable saving</button>
+          <button type="button" class="btn btn-ghost btn-small" id="privacyDone" data-close>Keep temporary</button>
+        </div>
+        <button type="button" class="privacy-link" id="privacyErase" hidden>Erase MateCheck data…</button>
+      </div>
+      <div id="privacyConfirm" hidden>
+        <h3>Erase MateCheck data?</h3>
+        <p>This removes your saved match, tutorial progress and settings from this browser, turns saving off and reloads this page. Close any other MateCheck tabs to clear their temporary progress too. This cannot be undone.</p>
+        <div class="privacy-actions">
+          <button type="button" class="btn btn-ghost btn-small" id="privacyCancel">Cancel</button>
+          <button type="button" class="btn btn-primary btn-small danger" id="privacyDelete">Erase and reload</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================= THEATRE (story) ======================= -->
+  <section id="theatre" class="theatre" hidden role="dialog" aria-modal="true"
+           aria-label="The last square" tabindex="-1">
+    <header class="story-tools">
+      <button id="storyChapters" type="button" aria-haspopup="dialog" aria-label="Chapters">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1q5-3 10-1v14q-5-2-10 1q-5-3-10-1ZM12 6v14"/></svg>
+        <span id="storyAct">Prologue</span>
+      </button>
+      <h2 id="storyTitle"></h2>
+      <div class="story-tools-right">
+        <button id="storySound" type="button" aria-label="Sound" title="Sound">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="no-waves" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="storyPause" type="button" aria-label="Pause" title="Pause">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path id="pauseMark" d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button id="skipStoryBtn" type="button" aria-label="Skip story">Skip <span aria-hidden="true">›</span></button>
+      </div>
+    </header>
+    <div id="storyStage">
+      <canvas id="paperStage" width="1280" height="600" aria-hidden="true"></canvas>
+      <span id="storyLoading" role="status">Raising the curtain…</span>
+    </div>
+    <div class="story-lines" aria-live="polite" aria-atomic="true">
+      <span id="storySpeaker"></span><p id="storyLine"></p>
+    </div>
+    <div id="storyProgress" aria-hidden="true"></div>
+    <footer class="story-bottom">
+      <button id="narratorBtn" type="button" aria-pressed="false">Voice off</button>
+      <button id="storyMode" type="button" title="Switch between cinematic and storybook modes">Cinematic</button>
+      <button id="storyBack" type="button" aria-label="Previous line">‹ <span>Back</span></button>
+      <button id="storyNextBtn" type="button">Next</button>
+    </footer>
+    <dialog id="storyMenu" aria-labelledby="chapterHeading">
+      <button id="closeChapters" type="button" aria-label="Close chapters">×</button>
+      <h2 id="chapterHeading">Chapters</h2>
+      <div id="storyIndex"></div>
+      <p>Cinematic plays automatically. Storybook waits for you after each line.</p>
+    </dialog>
+  </section>
+
+  <!-- ======================= GAME ======================= -->
+  <div id="game" class="game" hidden>
+    <header class="game-bar">
+      <button class="brand brand-btn" id="homeBtn" type="button" title="Back to the lobby">
+        <img src="assets/img/favicon.svg" alt="" width="26" height="26">
+        <span>MateCheck</span>
+      </button>
+      <p class="match-label" id="matchLabel">The Last Stand</p>
+      <p class="now-playing" id="nowPlaying" aria-live="off" title="Now playing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span></span>
+      </p>
+      <div class="bar-actions">
+        <button class="bar-btn" id="newGameBtn" type="button">New game</button>
+        <button class="bar-btn" id="undoBtn" type="button">Undo</button>
+        <button class="bar-btn" id="hintBtn" type="button">Hint</button>
+        <button class="bar-btn" id="resignBtn" type="button">Resign</button>
+        <button class="bar-btn" id="rulesBtn" type="button">Rules</button>
+        <button class="bar-btn" id="tutorialBtn" type="button">Tutorial</button>
+        <button class="bar-btn" id="storyBtn" type="button">Story</button>
+        <button class="bar-btn icon" id="settingsBtn" type="button" aria-label="Sound and display settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button class="bar-btn icon menu-toggle" id="menuToggle" type="button" aria-label="More actions" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <aside class="side side-top" id="panelOpponent" aria-label="Computer"></aside>
+      <section class="board-area" aria-label="Board">
+        <div class="board-frame">
+          <div id="board" class="mc-board"></div>
+        </div>
+        <div class="mobile-clock" id="mobileClock"></div>
+        <div class="mobile-revival" id="mobileRevival"></div>
+        <div class="status-line" id="statusLine" role="status" aria-live="polite"></div>
+        <div class="action-row" id="actionRow"></div>
+      </section>
+      <aside class="side side-bottom" id="panelPlayer" aria-label="You"></aside>
+      <aside class="side side-log" aria-label="Moves">
+        <h3 class="log-title">Moves</h3>
+        <ol class="move-log" id="moveLog"></ol>
+      </aside>
+    </div>
+
+    <div class="coach" id="coach" hidden>
+      <div class="coach-card" role="dialog" aria-labelledby="coachTitle" aria-modal="false">
+        <p class="coach-progress" id="coachProgress"></p>
+        <h3 id="coachTitle"></h3>
+        <div class="coach-text" id="coachText"></div>
+        <p class="coach-task" id="coachTask"></p>
+        <div class="coach-actions">
+          <button class="btn btn-small btn-ghost" id="coachBack" type="button">Back</button>
+          <button class="btn btn-small btn-ghost" id="coachHint" type="button">Show me</button>
+          <button class="btn btn-small btn-primary" id="coachNext" type="button">Next</button>
+          <button class="coach-skip" id="coachSkip" type="button">Skip tutorial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= DIALOGS ======================= -->
+  <dialog class="modal" id="newGameDialog" aria-labelledby="newGameTitle">
+    <form method="dialog" class="modal-body" id="newGameForm">
+      <h2 id="newGameTitle">Set the stage</h2>
+      <fieldset>
+        <legend>Your opponent</legend>
+        <label class="choice"><input type="radio" name="level" value="beginner" checked>
+          <span><b>Beginner-friendly</b><small>Looks one move ahead for each side and makes the odd human slip. Good for learning.</small></span></label>
+        <label class="choice"><input type="radio" name="level" value="expert">
+          <span><b>Expert Courtroom</b><small>Searches up to eight half-moves deep, guards its muster ground and punishes loose pieces.</small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Your army</legend>
+        <label class="choice compact"><input type="radio" name="side" value="1" checked><span><b>White</b><small>You move first.</small></span></label>
+        <label class="choice compact"><input type="radio" name="side" value="-1"><span><b>Black</b><small>The computer opens.</small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Ending</legend>
+        <div class="ending-choices">
+          <label class="choice compact"><input type="radio" name="ending" value="matecheck" checked>
+            <span><b>MateCheck at Dawn</b><small>Stand your whole army home to win. Otherwise, more pieces home after 100 moves each. Out of time is a loss.</small></span></label>
+          <label class="choice compact"><input type="radio" name="ending" value="revival">
+            <span><b>The Grand Revival</b><small>Revive every comrade and walk them home. When time runs out, the bigger revival wins: 1 point per comrade risen, 1 more per piece home.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Chess clock</legend>
+        <div class="clock-choices">
+          <label class="pill-choice"><input type="radio" name="clock" value="none"><span><b>Untimed</b><small>Take your time</small></span></label>
+          <label class="pill-choice"><input type="radio" name="clock" value="15+10"><span><b>15 + 10</b><small>Relaxed rapid</small></span></label>
+          <label class="pill-choice"><input type="radio" name="clock" value="10+0" checked><span><b>10 + 0</b><small>Classic rapid</small></span></label>
+          <label class="pill-choice"><input type="radio" name="clock" value="5+3"><span><b>5 + 3</b><small>Blitz</small></span></label>
+          <label class="pill-choice"><input type="radio" name="clock" value="3+2"><span><b>3 + 2</b><small>Fast blitz</small></span></label>
+        </div>
+        <p class="field-note">Minutes each, plus seconds added after every move. In the classic ending, running out of time loses; in the Grand Revival it ends the match and the revival is counted. The clock pauses when you leave the board or switch tabs.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Battlefield</legend>
+        <div class="field-list" id="fieldList"></div>
+      </fieldset>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit" id="newGameCancel">Cancel</button>
+        <button class="btn btn-primary" value="start" type="submit" id="newGameStart">Start the match</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="rulesDialog" aria-labelledby="rulesTitle">
+    <div class="modal-body">
+      <h2 id="rulesTitle">Rules at a glance</h2>
+      <div class="rules-grid" id="rulesBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-close>Back to the board</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="modal-body">
+      <h2 id="settingsTitle">Sound and display</h2>
+      <label class="slider"><span>Music</span><input type="range" min="0" max="100" id="musicVol"></label>
+      <label class="slider"><span>Effects</span><input type="range" min="0" max="100" id="sfxVol"></label>
+      <label class="toggle"><input type="checkbox" id="muteAll"><span>Mute everything</span></label>
+      <label class="toggle"><input type="checkbox" id="showGhosts" checked><span>Show home squares as ghost pieces</span></label>
+      <label class="toggle"><input type="checkbox" id="showCoords" checked><span>Show coordinates</span></label>
+      <label class="toggle"><input type="checkbox" id="autoRally"><span>Rally automatically (skip the picker)</span></label>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-close>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="resultDialog" aria-labelledby="resultTitle">
+    <div class="modal-body result-body">
+      <p class="result-kicker" id="resultKicker"></p>
+      <h2 id="resultTitle"></h2>
+      <p class="result-text" id="resultText"></p>
+      <dl class="result-stats" id="resultStats"></dl>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="resultReview">Look at the board</button>
+        <button class="btn btn-ghost" type="button" id="resultSettings">Change settings</button>
+        <button class="btn btn-primary" type="button" id="resultAgain">Play again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="resignDialog" aria-labelledby="resignTitle">
+    <div class="modal-body">
+      <h2 id="resignTitle">Lay down your crown?</h2>
+      <p class="modal-text">The computer wins this match. Your saved game is cleared.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>Keep playing</button>
+        <button class="btn btn-primary danger" type="button" id="resignConfirm">Resign</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p class="noscript">MateCheck needs JavaScript to run. Please enable it and reload the page.</p></noscript>
+
+  <script src="assets/js/engine.js?v=1.4"></script>
+  <script src="assets/js/weights.js?v=1.4"></script>
+  <script src="assets/js/brain.js?v=1.4"></script>
+  <script src="assets/js/pieces.js?v=1.4"></script>
+  <script src="assets/audio/manifest.js?v=2.1"></script>
+  <script src="assets/js/privacy.js?v=1"></script>
+  <script src="assets/js/sound.js?v=2.1"></script>
+  <script src="assets/js/board.js?v=1.4"></script>
+  <script src="assets/js/story.js?v=2.0"></script>
+  <script src="assets/js/stage.js?v=2.0"></script>
+  <script src="assets/js/theatre.js?v=2.1"></script>
+  <script src="assets/js/tutorial.js?v=1.4"></script>
+  <script src="assets/js/game.js?v=2.0"></script>
+  <script src="assets/js/main.js?v=2.0"></script>
+</body>
+</html>
