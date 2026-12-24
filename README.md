@@ -63,6 +63,8 @@ Pick a time control when you start a match: **untimed**, **15 + 10**, **10 + 0**
 
 ![The Ivory King under a paper moon in Act II](assets/img/last-square.jpg)
 
+This is AI-assisted storytelling to better understand the origin of the game. 
+
 The bells of Castle Ivory ring once for every friend who comes home. One evening the king hears a single bell. His wish to hear a second becomes the first move of MateCheck.
 
 **Cinematic** plays automatically. Switch to **Storybook** for time to read each line. Open the book at the upper left to jump to any chapter. The lower-left voice control uses your browser’s speech synthesis when available. The game honours reduced motion. During a match, **Story** pauses the clock and returns you to your position after playback.
