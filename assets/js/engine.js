@@ -1,7 +1,8 @@
 /*
- * MateCheck - rules engine
- * Copyright (c) 2026 Swayam Shakya
- * Released under the MIT License (see LICENSE in the project root)
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * How the reversed realm works, in one breath:
  *   - both sides begin with only a King and a Queen
