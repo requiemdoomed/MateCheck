@@ -1,6 +1,8 @@
 /*
  * MateCheck - the board you touch
- * Copyright (c) 2026 Swayam Shakya. MIT License.
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Renders a Position, animates moves (slide, rise, seal, banish, recall),
  * and turns clicks / drags into moves. Rally choices go through a small picker
