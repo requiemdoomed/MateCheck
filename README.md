@@ -6,13 +6,13 @@ In normal chess you start with a full army and end up (if things go badly) with 
 
 ![MateCheck cover](assets/img/cover.png)
 
-## Playing the game:
+## Game Set-up:
 
 **Option 1: just open it.** Download or clone this repo and double-click `index.html`. That's it. No install, no server, works offline.
 
 **Option 2: GitHub Pages.** Fork the repo, go to *Settings > Pages*, pick the `main` branch and the root folder, and your copy will be live at `https://<your-username>.github.io/MateCheck/` in a minute or two.
 
-## Gameplay instructions:
+## Gameplay Instructions:
 
 1. Choose **Play the game** to watch the 1 minute 52 second opening. Choose **Quick start** to skip the story.
 2. On your first visit you get a short **tutorial**: twelve quick lessons on the real board. Each one has a small task, and a *Show me* button if you get stuck.
@@ -32,7 +32,7 @@ In normal chess you start with a full army and end up (if things go badly) with 
 - **Recall:** if one of your pieces gets stuck, you can send it back to the reserve instead of moving.
 - **Dawn:** if nobody finishes, the game ends after 100 moves each, and whoever has more pieces home wins. There's no draw by repetition, so stalling never saves you.
 
-### Two endings:
+### Two Endings:
 
 **MateCheck at Dawn** (the classic): stand all sixteen pieces on their starting squares and you win on the spot. If nobody manages it, dawn breaks after 100 moves each and more pieces home wins. With a clock, running out of time loses.
 
@@ -59,7 +59,7 @@ The one piece of advice I'd give: **fill your back rank first.** Sealed pawns ne
 
 Pick a time control when you start a match: **untimed**, **15 + 10**, **10 + 0**, **5 + 3** or **3 + 2** (minutes each, plus seconds added after every move). Your clock runs on your turn, the computer's on its turn. In the classic ending whoever hits zero first loses; in the Grand Revival a falling flag ends the match and the revival is counted. The last ten seconds tick. Undo puts the time back the way it was, and the clock pauses if you leave the board or switch to another tab, so a casual game is never lost to a phone call. You can also **resign** from the top bar.
 
-### The Last Square
+### The Last Square:
 
 ![The Ivory King under a paper moon in Act II](assets/img/last-square.jpg)
 
@@ -70,7 +70,7 @@ The bells of Castle Ivory ring once for every friend who comes home. One evening
 **Cinematic** plays automatically. Switch to **Storybook** for time to read each line. Open the book at the upper left to jump to any chapter. The lower-left voice control uses your browser’s speech synthesis when available. The game honours reduced motion. During a match, **Story** pauses the clock and returns you to your position after playback.
 
 
-### Match music
+### Match Music:
 
 The Grand Hall continues the orchestral music of *The Last Square*. Flute, harp, celesta and strings accompany the tutorial and six changing landscapes. The music shifts to Steel and Thunder when a match gets tense. Wins, losses and draws each have their own ending. The Music slider controls all twelve cues. The Effects slider controls sounds such as piece moves and checks.
 
