@@ -1,6 +1,8 @@
 /*
- * MateCheck - piece artwork
- * Copyright (c) 2026 Swayam Shakya. MIT License.
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Hand-drawn SVG pieces on a 100x100 grid. Ivory pieces get a plum outline,
  * onyx pieces get a gilt edge. Gradients live in one hidden <svg> that is
