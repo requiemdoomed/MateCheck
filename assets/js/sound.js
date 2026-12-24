@@ -1,6 +1,8 @@
 /*
- * MateCheck - sound
- * Copyright (c) 2026 Swayam Shakya. MIT License.
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Music: prerecorded stereo cues with an intro and a crossfaded loop.
  * Take encoder padding into account only on decoders that leave it in.
