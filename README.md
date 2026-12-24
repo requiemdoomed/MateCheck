@@ -4,8 +4,6 @@
 
 In normal chess you start with a full army and end up (if things go badly) with a lonely king. MateCheck flips that. Both sides start with only a king and a queen, the fallen pieces come back one by one, and the first player to stand their whole army in the classic starting position calls **MateCheck** and wins.
 
-MateCheck runs in a browser with HTML, CSS and JavaScript. Play against the computer with an optional chess clock. The opening story, **The Last Square**, follows the Ivory King and Seren through five chapters of an animated paper theatre.
-
 ![MateCheck cover](assets/img/cover.png)
 
 ## Play it:
@@ -78,7 +76,7 @@ The Grand Hall continues the orchestral music of *The Last Square*. Flute, harp,
 ### Game Modes:
 
 - **Beginner-friendly** looks one move ahead for each side and sometimes picks a weaker idea on purpose. Good for learning.
-- **Expert Courtroom** searches up to eight half-moves deep in about a second, guards its muster ground and punishes loose pieces. It's not unbeatable, but it doesn't give much away.
+- **Expert-Courtroom** searches up to eight half-moves deep in about a second, guards its muster ground and punishes loose pieces. It's not unbeatable, but it doesn't give much away.
 
 ### Battlefields
 
