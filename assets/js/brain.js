@@ -1,7 +1,8 @@
 /*
- * MateCheck - the computer opponent
- * Copyright (c) 2026 Swayam Shakya
- * Released under the MIT License
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms.
  *
  * Negamax with alpha-beta, iterative deepening, a transposition table,
  * killer/history ordering and a short quiescence search over banishing moves.
