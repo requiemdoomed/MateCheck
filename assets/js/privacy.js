@@ -1,4 +1,8 @@
-/* MateCheck • Optional browser storage. Copyright (c) 2026 Swayam Shakya, MIT. */
+/*
+ * MateCheck - the board you touch
+ * Copyright (c) 2026 Swayam Shakya.
+ * All rights reserved.
+ * See LICENSE for usage and redistribution terms. */
 (function (root) {
   'use strict';
   const E = root.MateCheckEngine;
