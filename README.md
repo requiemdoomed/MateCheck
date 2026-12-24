@@ -96,7 +96,7 @@ Plain HTML, CSS and JavaScript. All game assets ship with the repo. No framework
 - **Clock:** measured with `performance.now()`, charged when a move is made, with the increment added and a snapshot kept per move for undo.
 - **Privacy and saves** — Play is temporary by default. Choose **Privacy** on the landing page to save matches, settings and tutorial progress in this browser. You can also load an earlier save, stop saving or erase MateCheck data. The game sets no cookies and includes no analytics.
 
-Use a modern browser with Canvas 2D and HTML dialog support.
+## Credits:
 
 Made by **Swayam Shakya** ([@requiemdoomed](https://github.com/requiemdoomed)).
 
