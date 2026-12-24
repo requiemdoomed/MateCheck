@@ -6,13 +6,13 @@ In normal chess you start with a full army and end up (if things go badly) with 
 
 ![MateCheck cover](assets/img/cover.png)
 
-## Play it:
+## Playing the game:
 
 **Option 1: just open it.** Download or clone this repo and double-click `index.html`. That's it. No install, no server, works offline.
 
 **Option 2: GitHub Pages.** Fork the repo, go to *Settings > Pages*, pick the `main` branch and the root folder, and your copy will be live at `https://<your-username>.github.io/MateCheck/` in a minute or two.
 
-## How the game goes?
+## Gameplay instructions:
 
 1. Choose **Play the game** to watch the 1 minute 52 second opening. Choose **Quick start** to skip the story.
 2. On your first visit you get a short **tutorial**: twelve quick lessons on the real board. Each one has a small task, and a *Show me* button if you get stuck.
